@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Brand Accessories Store</title>
+    <style>
+        /* Basic Reset & Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a1a2e;
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Brand Filter Bar */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 1.5rem;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #1a1a2e;
+            color: #fff;
+            border-color: #1a1a2e;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eaeaea;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .brand-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #007bff;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2ecc71;
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: #1a1a2e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            background-color: #16213e;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Accessory Hub</h1>
+        <p>Explore top-rated gear from your favorite brands</p>
+    </header>
+
+    <!-- Brand Filter Buttons -->
+    <div class="filter-container" id="brand-filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">All Brands</button>
+        <button class="filter-btn" onclick="filterProducts('Apple')">Apple</button>
+        <button class="filter-btn" onclick="filterProducts('Samsung')">Samsung</button>
+        <button class="filter-btn" onclick="filterProducts('Sony')">Sony</button>
+        <button class="filter-btn" onclick="filterProducts('Anker')">Anker</button>
+    </div>
+
+    <!-- Product Display Grid -->
+    <div class="product-grid" id="product-grid">
+        <!-- Products will be injected here by JavaScript -->
+    </div>
+
+    <script>
+        // Sample Product Database
+        const accessories = [
+            {
+                id: 1,
+                name: "MagSafe Wireless Charger",
+                brand: "Apple",
+                price: "$39.00",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 2,
+                name: "Galaxy Buds2 Pro",
+                brand: "Samsung",
+                price: "$199.99",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 3,
+                name: "WH-1000XM5 Headphones",
+                brand: "Sony",
+                price: "$348.00",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 4,
+                name: "737 Power Bank (24,000mAh)",
+                brand: "Anker",
+                price: "$149.99",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 5,
+                name: "AirTag 4-Pack",
+                brand: "Apple",
+                price: "$99.00",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 6,
+                name: "45W USB-C Super Fast Charger",
+                brand: "Samsung",
+                price: "$49.99",
+                image: "https://placeholder.com"
+            },
+            {
+                id: 7,
+                name: "Nano II 65W GaN Wall Charger",
+                brand: "Anker",
+                price: "$55.99",
+                image: "https://placeholder.com"
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Function to render products
+        function displayProducts(items) {
+            productGrid.innerHTML = items.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <span class="brand-tag">${product.brand}</span>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${product.price}</div>
+                        <button class="buy-btn" onclick="alert('Added ${product.name} to cart!')">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Function to filter by brand
+        function filterProducts(brand) {
+            // Update active button styling
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === brand || (brand === 'all' && btn.textContent === 'All Brands')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter data
+            if (brand === 'all') {
+                displayProducts(accessories);
+            } else {
+                const filtered = accessories.filter(item => item.brand === brand);
+                displayProducts(filtered);
+            }
+        }
+
+        // Initial load
+        displayProducts(accessories);
+    </script>
+</body>
+</html>
